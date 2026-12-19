@@ -1,2 +1,23 @@
-# staff-scheduler
-Online weekly staff scheduler for managing shifts, locations, and team visibility.
+# Staffboard weekly schedule
+
+A lightweight, read-only weekly staff schedule published with GitHub Pages.
+
+## Update the schedule
+
+Edit `schedule.json` in the repository. Add or remove people in `staff`, and add one shift entry for each person's working day in `shifts`.
+
+Each shift uses a weekday number (`0` for Monday through `6` for Sunday), 24-hour local times, and a location:
+
+```json
+{ "staffId": "alex", "day": 0, "start": "08:00", "end": "16:00", "location": "Front desk" }
+```
+
+Commit the change to `main`. GitHub Actions republishes the site automatically. The week navigation shows those weekly shifts for any selected week.
+
+## Publish
+
+The `Publish schedule` workflow deploys the site to GitHub Pages on each push to `main`. In the repository's **Settings → Pages**, set the build and deployment source to **GitHub Actions** if it is not already enabled. The site URL will appear in that settings page and in the workflow deployment.
+
+## Privacy
+
+This is a read-only site; schedule data is updated in the repository. GitHub Pages sites are publicly accessible by default, even when the source repository is private. Use placeholder data until you are comfortable sharing the real staff names, shifts, and locations publicly.

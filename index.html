@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7fb">
+    <title>Weekly schedule · Staffboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="page-shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="Staffboard home">
+          <span class="brand-mark" aria-hidden="true">S</span>
+          <span>staffboard</span>
+        </a>
+        <span class="topbar-note"><span class="live-dot"></span> Team schedule</span>
+      </header>
+
+      <section class="intro" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow">YOUR TEAM, IN SYNC</p>
+          <h1 id="page-title">Weekly schedule</h1>
+          <p class="intro-copy">See who's working, when they're on, and where to find them.</p>
+        </div>
+        <div class="week-controls" aria-label="Week navigation">
+          <button class="today-button" id="today-button" type="button">Today</button>
+          <div class="arrow-controls">
+            <button class="icon-button" id="previous-week" type="button" aria-label="Previous week">
+              <span aria-hidden="true">‹</span>
+            </button>
+            <button class="icon-button" id="next-week" type="button" aria-label="Next week">
+              <span aria-hidden="true">›</span>
+            </button>
+          </div>
+          <p class="week-label" id="week-label" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <section class="schedule-card" aria-label="Staff weekly schedule">
+        <div class="schedule-header">
+          <div class="team-heading">
+            <h2>Team</h2>
+            <span class="staff-count" id="staff-count"></span>
+          </div>
+          <div class="timezone-label"><span aria-hidden="true">◷</span> All times local</div>
+        </div>
+        <div class="schedule-scroll" id="schedule-scroll">
+          <div class="schedule-grid" id="schedule-grid" aria-live="polite"></div>
+        </div>
+        <div class="schedule-footer">
+          <div class="legend"><span class="legend-dot"></span> Scheduled shift</div>
+          <span>Questions? Check with your manager.</span>
+        </div>
+      </section>
+      <p class="page-footnote">Schedule details are shared with your team. Please confirm any changes with your manager.</p>
+      <div class="error-message" id="error-message" role="alert" hidden></div>
+    </main>
+  </body>
+</html>
