@@ -1,24 +1,33 @@
 # Staffboard weekly schedule
 
-A lightweight, read-only weekly staff schedule published with GitHub Pages.
+Staffboard is a weekly schedule with a read-only staff view and an administrator setup panel. With Supabase configured, schedule data is shared online and updates appear to viewers without changing the weekly calendar experience. Without Supabase configuration, the page displays the sample `schedule.json` read-only.
 
-## Update the schedule
+## Set up shared online data
 
-Edit `schedule.json` in the repository. Add or remove people in `staff`, define your attractions in `attractions`, and add one shift entry for each person's working day in `shifts`. Each shift's `location` should match one of the attraction names.
+1. Create a Supabase project.
+2. In the Supabase SQL Editor, run [`supabase/schema.sql`](supabase/schema.sql). This creates the departments/groups, positions, staff, and recurring weekly allocations tables, enables row-level security, and enables live updates.
+3. Copy the project URL and **anon/public** key from **Project Settings → API** into `supabase-config.js`. These are public browser settings. Never put a service-role key or database password in this repository.
+4. Deploy the site over HTTPS. The provided GitHub Actions workflow publishes to GitHub Pages; in **Settings → Pages**, choose **GitHub Actions** as the source.
+5. In Supabase **Authentication → Users**, create the administrator account(s) with email and password. Edit each intended admin's **app metadata** to include:
 
-Each staff entry includes a four-digit `staffNumber`. Each shift uses a weekday number (`0` for Monday through `6` for Sunday), 24-hour local times, and a location. Days without a shift are labeled **OFF**:
+   ```json
+   { "role": "admin" }
+   ```
 
-```json
-{ "id": "p01", "staffNumber": "1001", "name": "Avery Patel", "role": "Ride attendant", "color": "violet" }
-{ "staffId": "p01", "day": 0, "start": "08:00", "end": "16:00", "location": "Arcade & Prize Zone" }
-```
+   Assign this role only to trusted administrators. The database policies check the signed-in user's `app_metadata.role` for every write, so changing the browser UI or signing in as an ordinary user does not grant edit access.
+6. Open the deployed site, choose **Admin sign in**, and use the admin account to add departments/groups, positions, staff, and weekly allocations.
 
-Commit the change to `main`. GitHub Actions republishes the site automatically. The week navigation shows those weekly shifts for any selected week.
+The anon key is designed to be included in a public website. Keep Supabase Auth email/password sign-in enabled, and do not expose service-role credentials. Row-level security lets anyone with the site URL read the schedule; only an administrator can write. Use fictional/sample data if the schedule must not be public.
 
-## Publish
+## Admin setup panel
 
-The `Publish schedule` workflow deploys the site to GitHub Pages on each push to `main`. In the repository's **Settings → Pages**, set the build and deployment source to **GitHub Actions** if it is not already enabled. The site URL will appear in that settings page and in the workflow deployment.
+- **Departments / groups** and **positions** define the choices used by staff and allocations.
+- **Staff** records include a display name, unique staff number, position, department/group, and schedule color.
+- **Weekly allocations** repeat each week and include a staff member, day (Monday = 0 through Sunday = 6), start/end time, position, and department/group.
+- Use the Edit and Delete actions to maintain records. A staff member's allocation changes are shared with open schedule pages in real time.
 
-## Privacy
+Deletion is constrained by related records: remove affected staff or allocations before deleting a position or department/group. Staff accounts do not need a Supabase login; the schedule is read-only for everyone who is not signed in as an authorized admin.
 
-This is a read-only site; schedule data is updated in the repository. GitHub Pages sites are publicly accessible by default, even when the source repository is private. Use placeholder data until you are comfortable sharing the real staff names, shifts, and locations publicly.
+## Local sample schedule
+
+When Supabase URL/key are left as placeholders, the app reads `schedule.json` and disables online editing. This is sample data and is not synchronized to Supabase. To use the online setup panel, complete the Supabase configuration and create records in the panel. The weekly navigation continues to show the selected week's recurring schedule.

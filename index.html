@@ -6,6 +6,7 @@
     <meta name="theme-color" content="#f6f7fb">
     <title>Weekly schedule · Staffboard</title>
     <link rel="stylesheet" href="styles.css">
+    <script src="supabase-config.js"></script>
     <script src="app.js" defer></script>
   </head>
   <body>
@@ -15,7 +16,10 @@
           <span class="brand-mark" aria-hidden="true">S</span>
           <span>staffboard</span>
         </a>
-        <span class="topbar-note"><span class="live-dot"></span> Team schedule</span>
+        <div class="topbar-actions">
+          <span class="topbar-note"><span class="live-dot"></span> Team schedule</span>
+          <button class="admin-toggle" id="admin-toggle" type="button">Admin sign in</button>
+        </div>
       </header>
 
       <section class="intro" aria-labelledby="page-title">
@@ -56,6 +60,74 @@
       </section>
       <p class="page-footnote">Schedule details are shared with your team. Please confirm any changes with your manager.</p>
       <div class="error-message" id="error-message" role="alert" hidden></div>
+
+      <section class="admin-panel" id="admin-panel" aria-labelledby="admin-title" hidden>
+        <div class="admin-heading">
+          <div>
+            <p class="eyebrow">SCHEDULE MANAGEMENT</p>
+            <h2 id="admin-title">Admin setup</h2>
+            <p class="intro-copy">Changes are shared with your team as soon as they are saved.</p>
+          </div>
+          <button class="today-button" id="admin-logout" type="button" hidden>Sign out</button>
+        </div>
+        <form class="login-form" id="login-form">
+          <label>Email <input id="admin-email" type="email" autocomplete="username" required></label>
+          <label>Password <input id="admin-password" type="password" autocomplete="current-password" required></label>
+          <button class="primary-button" type="submit">Sign in</button>
+          <p class="form-message" id="auth-message" role="status"></p>
+        </form>
+
+        <div class="admin-content" id="admin-content" hidden>
+          <div class="admin-columns">
+            <section class="admin-section">
+              <h3>Departments / groups</h3>
+              <form id="department-form" class="management-form">
+                <input type="hidden" name="id">
+                <label>Name <input name="name" required maxlength="80"></label>
+                <div class="form-actions"><button class="primary-button" type="submit">Save group</button><button class="cancel-edit" type="button" hidden>Cancel</button></div>
+              </form>
+              <ul class="managed-list" id="department-list"></ul>
+            </section>
+            <section class="admin-section">
+              <h3>Positions</h3>
+              <form id="position-form" class="management-form">
+                <input type="hidden" name="id">
+                <label>Name <input name="name" required maxlength="80"></label>
+                <div class="form-actions"><button class="primary-button" type="submit">Save position</button><button class="cancel-edit" type="button" hidden>Cancel</button></div>
+              </form>
+              <ul class="managed-list" id="position-list"></ul>
+            </section>
+            <section class="admin-section">
+              <h3>Staff</h3>
+              <form id="staff-form" class="management-form">
+                <input type="hidden" name="id">
+                <label>Name <input name="name" required maxlength="100"></label>
+                <label>Staff number <input name="staff_number" required maxlength="32"></label>
+                <label>Position <select name="position_id" required></select></label>
+                <label>Department / group <select name="department_id" required></select></label>
+                <label>Color <select name="color"><option value="violet">Violet</option><option value="blue">Blue</option><option value="orange">Orange</option><option value="green">Green</option><option value="pink">Pink</option></select></label>
+                <div class="form-actions"><button class="primary-button" type="submit">Save staff</button><button class="cancel-edit" type="button" hidden>Cancel</button></div>
+              </form>
+              <ul class="managed-list" id="staff-list"></ul>
+            </section>
+            <section class="admin-section">
+              <h3>Weekly allocations</h3>
+              <form id="allocation-form" class="management-form">
+                <input type="hidden" name="id">
+                <label>Staff <select name="staff_id" required></select></label>
+                <label>Day <select name="day_of_week" required><option value="0">Monday</option><option value="1">Tuesday</option><option value="2">Wednesday</option><option value="3">Thursday</option><option value="4">Friday</option><option value="5">Saturday</option><option value="6">Sunday</option></select></label>
+                <label>Start <input name="start_time" type="time" required></label>
+                <label>End <input name="end_time" type="time" required></label>
+                <label>Position <select name="position_id" required></select></label>
+                <label>Department / group <select name="department_id" required></select></label>
+                <div class="form-actions"><button class="primary-button" type="submit">Save allocation</button><button class="cancel-edit" type="button" hidden>Cancel</button></div>
+              </form>
+              <ul class="managed-list" id="allocation-list"></ul>
+            </section>
+          </div>
+          <p class="admin-note">Staff who are not signed in can view the schedule but cannot make changes.</p>
+        </div>
+      </section>
     </main>
   </body>
 </html>

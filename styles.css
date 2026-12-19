@@ -86,6 +86,34 @@ h1 { margin-bottom: 8px; font: 700 31px "Manrope", sans-serif; letter-spacing: -
 .legend-dot { width: 7px; height: 7px; background: var(--accent); }
 .page-footnote { margin: 15px 3px 0; color: #a2a3b0; font-size: 10px; }
 .error-message { margin-top: 18px; padding: 14px 16px; border: 1px solid #f1c5c5; border-radius: 9px; background: #fff6f6; color: #983d3d; font-size: 13px; }
+.topbar-actions { display: flex; align-items: center; gap: 18px; }
+.admin-toggle { padding: 8px 12px; border: 1px solid #e4e4ed; border-radius: 8px; background: #fff; color: #55566a; cursor: pointer; font-size: 11px; font-weight: 600; }
+.admin-toggle:hover { border-color: #c9c4f6; background: #faf9ff; }
+.admin-panel { margin-top: 42px; padding: 24px; border: 1px solid #e9e9f0; border-radius: 13px; background: #fff; box-shadow: 0 5px 25px #31325008; }
+.admin-panel[hidden], .admin-content[hidden], .login-form[hidden] { display: none; }
+.admin-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+.admin-heading h2 { margin: 0 0 5px; font: 700 20px "Manrope", sans-serif; }
+.admin-heading .intro-copy { font-size: 12px; }
+.login-form, .management-form { display: grid; gap: 12px; }
+.login-form { max-width: 430px; grid-template-columns: 1fr 1fr auto; align-items: end; }
+.login-form label, .management-form label { display: grid; gap: 5px; color: #737487; font-size: 11px; font-weight: 600; }
+.login-form input, .management-form input, .management-form select { width: 100%; min-width: 0; height: 36px; padding: 0 9px; border: 1px solid #e4e4ed; border-radius: 7px; background: #fff; color: #37384b; font: inherit; font-size: 12px; }
+.primary-button { min-height: 36px; padding: 0 13px; border: 0; border-radius: 7px; background: var(--accent); color: white; cursor: pointer; font-size: 11px; font-weight: 700; }
+.primary-button:hover { background: #5948d5; }
+.form-message { grid-column: 1 / -1; min-height: 14px; margin: 0; color: #757689; font-size: 11px; }
+.admin-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.admin-section { min-width: 0; padding: 17px; border: 1px solid var(--line); border-radius: 10px; background: #fdfdff; }
+.admin-section h3 { margin: 0 0 14px; font: 700 14px "Manrope", sans-serif; }
+.management-form { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: end; }
+.management-form label:first-of-type { grid-column: 1 / -1; }
+.management-form .form-actions { grid-column: 1 / -1; display: flex; gap: 8px; }
+.cancel-edit { min-height: 36px; padding: 0 12px; border: 1px solid #e4e4ed; border-radius: 7px; background: #fff; color: #606175; cursor: pointer; font-size: 11px; }
+.managed-list { display: grid; gap: 7px; max-height: 250px; overflow-y: auto; margin: 14px 0 0; padding: 0; list-style: none; }
+.managed-list li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 9px; border: 1px solid #efeff4; border-radius: 7px; background: #fff; color: #55566a; font-size: 10px; }
+.managed-actions { display: flex; flex: 0 0 auto; gap: 8px; }
+.managed-actions button { padding: 3px 0; border: 0; background: transparent; color: #6d5ce8; cursor: pointer; font-size: 10px; font-weight: 600; }
+.managed-actions button:last-child { color: #b24b55; }
+.admin-note { margin: 15px 0 0; color: #8a8ca1; font-size: 10px; }
 
 @media (max-width: 700px) {
   .page-shell { padding: 0 18px 30px; }
@@ -98,4 +126,14 @@ h1 { margin-bottom: 8px; font: 700 31px "Manrope", sans-serif; letter-spacing: -
   .person-cell { padding-left: 12px; }
   .schedule-header { padding: 0 14px; }
   .schedule-footer { align-items: flex-start; flex-direction: column; justify-content: center; padding: 10px 14px; }
+  .topbar-actions { gap: 9px; }
+  .topbar-note { font-size: 11px; }
+  .admin-panel { margin-top: 28px; padding: 17px; }
+  .admin-columns { grid-template-columns: 1fr; }
+  .login-form { grid-template-columns: 1fr; }
+  .form-message { grid-column: 1; }
+}
+
+@media (max-width: 430px) {
+  .topbar-note { display: none; }
 }
