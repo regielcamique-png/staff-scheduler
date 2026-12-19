@@ -64,9 +64,10 @@ function render() {
   staff.forEach((person) => {
     const personCell = document.createElement("div");
     personCell.className = "person-cell";
-    personCell.innerHTML = `<span class="avatar avatar-${person.color}" aria-hidden="true">${person.name.split(/\s+/).map((part) => part[0]).slice(0, 2).join("")}</span><span class="person-details"><strong></strong><small></small></span>`;
+    personCell.innerHTML = `<span class="avatar avatar-${person.color}" aria-hidden="true">${person.name.split(/\s+/).map((part) => part[0]).slice(0, 2).join("")}</span><span class="person-details"><strong></strong><small class="staff-number"></small><small class="person-role"></small></span>`;
     personCell.querySelector("strong").textContent = person.name;
-    personCell.querySelector("small").textContent = person.role;
+    personCell.querySelector(".staff-number").textContent = `#${person.staffNumber}`;
+    personCell.querySelector(".person-role").textContent = person.role;
     grid.append(personCell);
 
     weekDates.forEach((date, day) => {
@@ -88,8 +89,8 @@ function render() {
       } else {
         const dayOff = document.createElement("span");
         dayOff.className = "day-off";
-        dayOff.textContent = "—";
-        dayOff.setAttribute("aria-label", "No shift scheduled");
+        dayOff.textContent = "OFF";
+        dayOff.setAttribute("aria-label", "Day off");
         cell.append(dayOff);
       }
       grid.append(cell);

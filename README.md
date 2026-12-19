@@ -6,10 +6,11 @@ A lightweight, read-only weekly staff schedule published with GitHub Pages.
 
 Edit `schedule.json` in the repository. Add or remove people in `staff`, define your attractions in `attractions`, and add one shift entry for each person's working day in `shifts`. Each shift's `location` should match one of the attraction names.
 
-Each shift uses a weekday number (`0` for Monday through `6` for Sunday), 24-hour local times, and a location:
+Each staff entry includes a four-digit `staffNumber`. Each shift uses a weekday number (`0` for Monday through `6` for Sunday), 24-hour local times, and a location. Days without a shift are labeled **OFF**:
 
 ```json
-{ "staffId": "alex", "day": 0, "start": "08:00", "end": "16:00", "location": "Front desk" }
+{ "id": "p01", "staffNumber": "1001", "name": "Avery Patel", "role": "Ride attendant", "color": "violet" }
+{ "staffId": "p01", "day": 0, "start": "08:00", "end": "16:00", "location": "Arcade & Prize Zone" }
 ```
 
 Commit the change to `main`. GitHub Actions republishes the site automatically. The week navigation shows those weekly shifts for any selected week.
