@@ -4,7 +4,8 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f6f7fb">
-    <title>Weekly schedule · Staffboard</title>
+    <meta name="description" content="Staff scheduling and operations management">
+    <title>Staffboard · Team operations</title>
     <link rel="stylesheet" href="styles.css">
     <script src="supabase-config.js"></script>
     <script src="app.js" defer></script>
@@ -12,122 +13,94 @@
   <body>
     <main class="page-shell">
       <header class="topbar">
-        <a class="brand" href="./" aria-label="Staffboard home">
-          <span class="brand-mark" aria-hidden="true">S</span>
-          <span>staffboard</span>
-        </a>
+        <a class="brand" href="./" aria-label="Staffboard home"><span class="brand-mark">S</span><span>staffboard</span></a>
         <div class="topbar-actions">
-          <span class="topbar-note"><span class="live-dot"></span> Team schedule</span>
-          <button class="admin-toggle" id="admin-toggle" type="button">Admin sign in</button>
+          <span id="mode-badge" class="mode-badge">Loading…</span>
+          <button class="admin-toggle" id="admin-toggle" type="button">Sign in</button>
         </div>
       </header>
 
-      <section class="intro" aria-labelledby="page-title">
-        <div>
-          <p class="eyebrow">YOUR TEAM, IN SYNC</p>
-          <h1 id="page-title">Weekly schedule</h1>
-          <p class="intro-copy">See who's working, when they're on, and where to find them.</p>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-link active" data-view="dashboard">Dashboard</button>
+        <button class="nav-link" data-view="schedule">Schedule</button>
+        <button class="nav-link" data-view="setup">Setup</button>
+        <button class="nav-link" data-view="reports">Reports</button>
+        <button class="nav-link" data-view="history">History</button>
+      </nav>
+
+      <section class="view active" id="view-dashboard">
+        <div class="intro">
+          <div><p class="eyebrow">TEAM OPERATIONS</p><h1>Good work starts with a clear plan.</h1><p class="intro-copy">A live view of coverage, attendance and schedule readiness.</p></div>
+          <button class="primary-button" data-go="schedule">Open schedule</button>
         </div>
-        <div class="week-controls" aria-label="Week navigation">
-          <button class="today-button" id="today-button" type="button">Today</button>
-          <div class="arrow-controls">
-            <button class="icon-button" id="previous-week" type="button" aria-label="Previous week">
-              <span aria-hidden="true">‹</span>
-            </button>
-            <button class="icon-button" id="next-week" type="button" aria-label="Next week">
-              <span aria-hidden="true">›</span>
-            </button>
-          </div>
-          <p class="week-label" id="week-label" aria-live="polite"></p>
+        <div class="metric-grid">
+          <article class="metric-card"><span>Staff on roster</span><strong id="metric-staff">—</strong><small>Active team members</small></article>
+          <article class="metric-card"><span>Shifts this week</span><strong id="metric-shifts">—</strong><small>Across all departments</small></article>
+          <article class="metric-card"><span>Scheduled hours</span><strong id="metric-hours">—</strong><small>Breaks excluded</small></article>
+          <article class="metric-card"><span>Schedule status</span><strong id="metric-status">—</strong><small id="metric-status-note">Current week</small></article>
+        </div>
+        <div class="dashboard-grid">
+          <section class="panel"><div class="panel-heading"><div><p class="eyebrow">UP NEXT</p><h2>Today’s coverage</h2></div><button class="text-button" data-go="schedule">View schedule →</button></div><div id="today-list" class="compact-list"></div></section>
+          <section class="panel"><div class="panel-heading"><div><p class="eyebrow">ATTENDANCE</p><h2>Recent check-ins</h2></div><button class="text-button" data-go="reports">View reports →</button></div><div id="attendance-summary" class="compact-list"></div></section>
         </div>
       </section>
 
-      <section class="schedule-card" aria-label="Staff weekly schedule">
-        <div class="schedule-header">
-          <div class="team-heading">
-            <h2>Team</h2>
-            <span class="staff-count" id="staff-count"></span>
+      <section class="view" id="view-schedule">
+        <div class="intro schedule-intro">
+          <div><p class="eyebrow">PLAN & PUBLISH</p><h1>Schedule</h1><p class="intro-copy">Recurring shifts with clear coverage, status and break details.</p></div>
+          <div class="schedule-tools">
+            <label class="search-label">Search <input id="schedule-search" type="search" placeholder="Staff or role"></label>
+            <label>Department <select id="group-filter"><option value="">All departments</option></select></label>
+            <button class="primary-button" id="add-shift" type="button">＋ Add shift</button>
           </div>
-          <div class="timezone-label"><span aria-hidden="true">◷</span> All times local</div>
         </div>
-        <div class="schedule-scroll" id="schedule-scroll">
-          <div class="schedule-grid" id="schedule-grid" aria-live="polite"></div>
+        <div class="schedule-card">
+          <div class="schedule-toolbar">
+            <div class="range-controls">
+              <button class="today-button" id="today-button" type="button">Today</button>
+              <div class="arrow-controls"><button class="icon-button" id="previous-period" aria-label="Previous period">‹</button><button class="icon-button" id="next-period" aria-label="Next period">›</button></div>
+              <label class="date-picker">Date <input id="schedule-date" type="date"></label>
+              <strong id="range-label"></strong>
+            </div>
+            <div class="schedule-actions"><label class="compact-select">View <select id="range-mode"><option value="week">Week</option><option value="day">Day</option><option value="month">Month</option></select></label><span id="publish-status" class="status-pill">Draft</span><button class="secondary-button" id="publish-button">Publish schedule</button></div>
+          </div>
+          <div class="schedule-scroll"><div class="schedule-grid" id="schedule-grid" aria-live="polite"></div></div>
+          <div class="schedule-footer"><span>Times are shown in your local timezone.</span><span id="conflict-summary">No conflicts detected</span></div>
         </div>
-        <div class="schedule-footer">
-          <div class="legend"><span class="legend-dot"></span> Scheduled shift</div>
-          <span>Questions? Check with your manager.</span>
+        <p class="page-footnote">Draft edits are visible to authorized schedulers. Publish to capture a revision for your team.</p>
+      </section>
+
+      <section class="view" id="view-setup">
+        <div class="intro"><div><p class="eyebrow">PEOPLE & OPERATIONS</p><h1>Setup</h1><p class="intro-copy">Maintain the roster, departments, positions and operating areas.</p></div><span class="access-note" id="setup-access"></span></div>
+        <div class="admin-columns">
+          <section class="admin-section"><h2>Departments</h2><form id="department-form" class="management-form"><input type="hidden" name="id"><label>Name<input name="name" required maxlength="80"></label><div class="form-actions"><button class="primary-button">Save department</button><button class="cancel-edit" type="button" hidden>Cancel</button></div></form><ul class="managed-list" id="department-list"></ul></section>
+          <section class="admin-section"><h2>Positions</h2><form id="position-form" class="management-form"><input type="hidden" name="id"><label>Name<input name="name" required maxlength="80"></label><div class="form-actions"><button class="primary-button">Save position</button><button class="cancel-edit" type="button" hidden>Cancel</button></div></form><ul class="managed-list" id="position-list"></ul></section>
+          <section class="admin-section"><h2>Staff & access</h2><form id="staff-form" class="management-form"><input type="hidden" name="id"><label>Name<input name="name" required maxlength="100"></label><label>Staff number<input name="staff_number" required maxlength="32"></label><label>Position<select name="position_id" required></select></label><label>Department<select name="department_id" required></select></label><label>Color<select name="color"><option value="violet">Violet</option><option value="blue">Blue</option><option value="orange">Orange</option><option value="green">Green</option><option value="pink">Pink</option></select></label><div class="form-actions"><button class="primary-button">Save staff</button><button class="cancel-edit" type="button" hidden>Cancel</button></div></form><ul class="managed-list" id="staff-list"></ul><p class="section-hint">Link a team member to an Auth user and assign roles in Supabase; role claims are managed by project admins.</p></section>
+          <section class="admin-section"><h2>Operational allocation</h2><form id="allocation-form" class="management-form"><input type="hidden" name="id"><label>Staff<select name="staff_id" required></select></label><label>Repeat<select name="frequency"><option value="weekly">Weekly</option><option value="daily">Daily</option><option value="monthly">Monthly</option></select></label><label>Day of week<select name="day_of_week"><option value="0">Monday</option><option value="1">Tuesday</option><option value="2">Wednesday</option><option value="3">Thursday</option><option value="4">Friday</option><option value="5">Saturday</option><option value="6">Sunday</option></select></label><label>Month day<input name="month_day" type="number" min="1" max="31" value="1"></label><label>Starts<input name="start_date" type="date"></label><label>Ends (optional)<input name="end_date" type="date"></label><label>Start<input name="start_time" type="time" required></label><label>End<input name="end_time" type="time" required></label><label>Break (minutes)<input name="break_minutes" type="number" min="0" max="240" value="30"></label><label>Position<select name="position_id" required></select></label><label>Department<select name="department_id" required></select></label><label>Shift status<select name="shift_status"><option value="scheduled">Scheduled</option><option value="on_call">On call</option><option value="day_off">Day off</option><option value="leave">Leave</option><option value="sick_leave">Sick leave</option><option value="absent">Absent</option><option value="cancelled">Cancelled</option></select></label><label class="span-two">Notes<input name="notes" maxlength="500" placeholder="Handover or coverage notes"></label><div class="form-actions"><button class="primary-button">Save shift</button><button class="cancel-edit" type="button" hidden>Cancel</button></div></form><ul class="managed-list" id="allocation-list"></ul></section>
         </div>
       </section>
-      <p class="page-footnote">Schedule details are shared with your team. Please confirm any changes with your manager.</p>
+
+      <section class="view" id="view-reports">
+        <div class="intro"><div><p class="eyebrow">ATTENDANCE & HOURS</p><h1>Reports</h1><p class="intro-copy">Record actual attendance, compare with scheduled time and export a CSV.</p></div><button class="secondary-button" id="export-csv">Export attendance CSV</button></div>
+        <div class="report-stats" id="report-stats"></div>
+        <section class="panel"><div class="panel-heading"><div><h2>Attendance entry</h2><p class="section-hint">Check-in/out records are editable by schedule managers; every save is audited.</p></div><label>Date<input id="attendance-date" type="date"></label></div><form id="attendance-form" class="attendance-form"><label>Shift<select name="allocation_id" required></select></label><label>Check in<input name="check_in" type="time"></label><label>Check out<input name="check_out" type="time"></label><label>Status<select name="status"><option value="present">Present</option><option value="late">Late</option><option value="absent">Absent</option><option value="leave">Leave</option><option value="sick_leave">Sick leave</option><option value="day_off">Day off</option><option value="on_duty">On duty</option><option value="early_departure">Early departure</option></select></label><label>Notes<input name="notes" maxlength="300"></label><button class="primary-button">Save attendance</button></form></section>
+        <section class="panel report-panel"><div class="panel-heading"><div><h2>Attendance report</h2><p id="report-caption" class="section-hint"></p></div></div><div class="table-wrap"><table><thead><tr><th>Date</th><th>Staff</th><th>Scheduled</th><th>Actual</th><th>Status</th><th>Variance</th></tr></thead><tbody id="report-rows"></tbody></table></div></section>
+      </section>
+
+      <section class="view" id="view-history">
+        <div class="intro"><div><p class="eyebrow">ACCOUNTABILITY</p><h1>History</h1><p class="intro-copy">Published revisions and immutable database audit events.</p></div></div>
+        <div class="history-grid"><section class="panel"><div class="panel-heading"><div><h2>Schedule revisions</h2><p class="section-hint">A snapshot is captured whenever a schedule is published.</p></div></div><div id="revision-list" class="history-list"></div></section><section class="panel"><div class="panel-heading"><div><h2>Recent activity</h2><p class="section-hint">Audit records are append-only in the database.</p></div></div><div id="audit-list" class="history-list"></div></section></div>
+      </section>
+
+      <section class="login-panel" id="login-panel" hidden>
+        <div class="admin-heading"><div><p class="eyebrow">SECURE ACCESS</p><h2>Sign in</h2><p class="intro-copy">Authorized schedulers can manage live team data.</p></div><button class="today-button" id="close-login">Close</button></div>
+        <form class="login-form" id="login-form"><label>Email<input id="admin-email" type="email" autocomplete="username" required></label><label>Password<input id="admin-password" type="password" autocomplete="current-password" required></label><button class="primary-button">Sign in</button></form>
+        <p id="auth-message" class="form-message" role="status"></p><button id="demo-admin" class="secondary-button">Try local demo editing</button><p class="section-hint">Demo editing saves only in this browser and is not authentication or database-backed access.</p>
+        <button class="text-button" id="admin-logout" hidden>Sign out</button>
+      </section>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
       <div class="error-message" id="error-message" role="alert" hidden></div>
-
-      <section class="admin-panel" id="admin-panel" aria-labelledby="admin-title" hidden>
-        <div class="admin-heading">
-          <div>
-            <p class="eyebrow">SCHEDULE MANAGEMENT</p>
-            <h2 id="admin-title">Admin setup</h2>
-            <p class="intro-copy">Changes are shared with your team as soon as they are saved.</p>
-          </div>
-          <button class="today-button" id="admin-logout" type="button" hidden>Sign out</button>
-        </div>
-        <form class="login-form" id="login-form">
-          <label>Email <input id="admin-email" type="email" autocomplete="username" required></label>
-          <label>Password <input id="admin-password" type="password" autocomplete="current-password" required></label>
-          <button class="primary-button" type="submit">Sign in</button>
-          <p class="form-message" id="auth-message" role="status"></p>
-        </form>
-
-        <div class="admin-content" id="admin-content" hidden>
-          <div class="admin-columns">
-            <section class="admin-section">
-              <h3>Departments / groups</h3>
-              <form id="department-form" class="management-form">
-                <input type="hidden" name="id">
-                <label>Name <input name="name" required maxlength="80"></label>
-                <div class="form-actions"><button class="primary-button" type="submit">Save group</button><button class="cancel-edit" type="button" hidden>Cancel</button></div>
-              </form>
-              <ul class="managed-list" id="department-list"></ul>
-            </section>
-            <section class="admin-section">
-              <h3>Positions</h3>
-              <form id="position-form" class="management-form">
-                <input type="hidden" name="id">
-                <label>Name <input name="name" required maxlength="80"></label>
-                <div class="form-actions"><button class="primary-button" type="submit">Save position</button><button class="cancel-edit" type="button" hidden>Cancel</button></div>
-              </form>
-              <ul class="managed-list" id="position-list"></ul>
-            </section>
-            <section class="admin-section">
-              <h3>Staff</h3>
-              <form id="staff-form" class="management-form">
-                <input type="hidden" name="id">
-                <label>Name <input name="name" required maxlength="100"></label>
-                <label>Staff number <input name="staff_number" required maxlength="32"></label>
-                <label>Position <select name="position_id" required></select></label>
-                <label>Department / group <select name="department_id" required></select></label>
-                <label>Color <select name="color"><option value="violet">Violet</option><option value="blue">Blue</option><option value="orange">Orange</option><option value="green">Green</option><option value="pink">Pink</option></select></label>
-                <div class="form-actions"><button class="primary-button" type="submit">Save staff</button><button class="cancel-edit" type="button" hidden>Cancel</button></div>
-              </form>
-              <ul class="managed-list" id="staff-list"></ul>
-            </section>
-            <section class="admin-section">
-              <h3>Weekly allocations</h3>
-              <form id="allocation-form" class="management-form">
-                <input type="hidden" name="id">
-                <label>Staff <select name="staff_id" required></select></label>
-                <label>Day <select name="day_of_week" required><option value="0">Monday</option><option value="1">Tuesday</option><option value="2">Wednesday</option><option value="3">Thursday</option><option value="4">Friday</option><option value="5">Saturday</option><option value="6">Sunday</option></select></label>
-                <label>Start <input name="start_time" type="time" required></label>
-                <label>End <input name="end_time" type="time" required></label>
-                <label>Position <select name="position_id" required></select></label>
-                <label>Department / group <select name="department_id" required></select></label>
-                <div class="form-actions"><button class="primary-button" type="submit">Save allocation</button><button class="cancel-edit" type="button" hidden>Cancel</button></div>
-              </form>
-              <ul class="managed-list" id="allocation-list"></ul>
-            </section>
-          </div>
-          <p class="admin-note">Staff who are not signed in can view the schedule but cannot make changes.</p>
-        </div>
-      </section>
+      <footer class="app-footer">Staffboard · Sample schedule data is fictional. Configure Supabase for shared, authenticated operations.</footer>
     </main>
   </body>
 </html>
