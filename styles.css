@@ -78,7 +78,7 @@ h1 { margin-bottom: 8px; font: 700 31px "Manrope", sans-serif; letter-spacing: -
 .shift-orange { background: #fff3e7; border-left: 2px solid #e9ac6e; }
 .shift-green { background: #eaf7f0; border-left: 2px solid #76c49a; }
 .shift-pink { background: #fff0f5; border-left: 2px solid #e895b5; }
-.location { overflow: hidden; color: #77788b; font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
+.location { color: #77788b; font-size: 9px; line-height: 1.25; overflow-wrap: anywhere; }
 .day-off { width: 100%; padding-top: 12px; color: #d3d4dc; text-align: center; font-size: 14px; }
 .schedule-footer { min-height: 47px; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 0 22px; color: #a0a1af; font-size: 10px; }
 .legend { display: flex; align-items: center; gap: 7px; color: #77798c; }

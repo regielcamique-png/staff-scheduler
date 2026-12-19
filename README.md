@@ -4,7 +4,7 @@ A lightweight, read-only weekly staff schedule published with GitHub Pages.
 
 ## Update the schedule
 
-Edit `schedule.json` in the repository. Add or remove people in `staff`, and add one shift entry for each person's working day in `shifts`.
+Edit `schedule.json` in the repository. Add or remove people in `staff`, define your attractions in `attractions`, and add one shift entry for each person's working day in `shifts`. Each shift's `location` should match one of the attraction names.
 
 Each shift uses a weekday number (`0` for Monday through `6` for Sunday), 24-hour local times, and a location:
 

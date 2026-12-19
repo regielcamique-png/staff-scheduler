@@ -13,6 +13,7 @@ const mondayOf = (date) => {
 let weekStart = mondayOf(today);
 let staff = [];
 let shifts = [];
+let attractions = [];
 
 const dayFormatter = new Intl.DateTimeFormat(undefined, { weekday: "short" });
 const monthDayFormatter = new Intl.DateTimeFormat(undefined, { month: "short", day: "numeric" });
@@ -46,7 +47,7 @@ function makeDayHeader(date, offset) {
 function render() {
   grid.replaceChildren();
   weekLabel.textContent = weekRangeLabel(weekStart);
-  staffCount.textContent = `${staff.length} ${staff.length === 1 ? "person" : "people"}`;
+  staffCount.textContent = `${staff.length} ${staff.length === 1 ? "person" : "people"} · ${attractions.length} attractions`;
 
   const corner = document.createElement("div");
   corner.className = "grid-corner";
@@ -114,10 +115,11 @@ fetch("./schedule.json")
     return response.json();
   })
   .then((data) => {
-    if (!Array.isArray(data.staff) || !Array.isArray(data.shifts)) {
-      throw new Error("Schedule data is missing the staff or shifts list.");
+    if (!Array.isArray(data.staff) || !Array.isArray(data.attractions) || !Array.isArray(data.shifts)) {
+      throw new Error("Schedule data is missing the staff, attractions, or shifts list.");
     }
     staff = data.staff;
+    attractions = data.attractions;
     shifts = data.shifts;
     render();
   })
